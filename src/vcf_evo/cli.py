@@ -1,16 +1,27 @@
 """Command-line interface for longitudinal VCF-Evo analysis."""
 from __future__ import annotations
+
 import argparse
 from pathlib import Path
+
 import pandas as pd
 
-from vcf_evo_io import TimepointSpec, read_gse178936_table, read_longitudinal_vcfs
-from vcf_evo_longitudinal import classify_variant_history
-from vcf_evo_metrics import participant_acquisition_rates, timepoint_summary
-from vcf_evo_models import fit_variant_trajectories
-from vcf_evo_readcounts import add_binomial_vaf_intervals, fit_read_count_trajectories
-from vcf_evo_plotting import generate_standard_plots
-
+from .io import (
+    TimepointSpec,
+    read_gse178936_table,
+    read_longitudinal_vcfs,
+)
+from .longitudinal import classify_variant_history
+from .metrics import (
+    participant_acquisition_rates,
+    timepoint_summary,
+)
+from .models import fit_variant_trajectories
+from .readcounts import (
+    add_binomial_vaf_intervals,
+    fit_read_count_trajectories,
+)
+from .plotting import generate_standard_plots
 
 def parse_timepoint(value: str) -> TimepointSpec:
     parts=value.split(":")
